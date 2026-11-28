@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ulytau Vision — демо</title>
-<meta name="description" content="Платформа видеоаналитики на ИИ: Smart Parking и Yellow Line Guard. Ulytau AI Hackathon.">
+<meta name="description" content="Ulytau Vision — система видеоконтроля зон на ИИ: платная парковка и запрет остановки. Ulytau AI Hackathon.">
 <script src="config.js"></script>
 <style>
   :root {
@@ -35,6 +35,7 @@
   @keyframes pulse { 50% { opacity: .35; } }
   .status b { display: block; }
   .status span { color: var(--muted); font-size: 14px; }
+  .flow { font-size: 15px; color: var(--muted); margin: 0 0 10px; }
   .cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 22px; }
   .case { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
   .case .num { font-size: 13px; color: var(--muted); }
@@ -60,29 +61,31 @@
 </head>
 <body>
 <main>
-  <span class="tag">Ulytau AI Hackathon · Кейсы 1 и 2</span>
+  <span class="tag">Ulytau AI Hackathon</span>
   <h1>Ulytau Vision</h1>
-  <p class="lead">Платформа видеоаналитики на ИИ: камера сама находит машины, читает номера РК, следит за зонами на кадре и отправляет оповещения в Telegram. Только открытые модели, работает полностью локально.</p>
+  <p class="lead">Система видеоконтроля зон на ИИ: камера сама находит машины, читает номера РК и записывает каждый визит в зону, нарисованную на кадре. Что делать дальше, решает тип зоны. Только открытые модели, работает полностью локально.</p>
 
   <div class="status" id="status">
     <div class="dot"></div>
     <div><b id="status-title">Демо-стенд запускается</b><span id="status-text">Пока можно посмотреть видео работы системы и исходный код.</span></div>
   </div>
 
+  <p class="flow">Камера → машина и номер РК → визит в зону → правило зоны</p>
   <div class="cases">
     <div class="case">
-      <div class="num">Кейс 2</div>
-      <h2>Smart Parking</h2>
-      <p>Контроль зоны платной парковки: въезд и выезд, расчёт оплаты по тарифу, личный кабинет и Telegram.</p>
-      <span class="badge ready">Готово</span>
+      <div class="num">Тип зоны</div>
+      <h2>Платная парковка</h2>
+      <p>Время въезда и выезда, расчёт оплаты по тарифу, личный кабинет и запись в Telegram.</p>
+      <span class="badge ready">Работает</span>
     </div>
     <div class="case">
-      <div class="num">Кейс 1</div>
-      <h2>Yellow Line Guard</h2>
-      <p>Нарушения остановки у жёлтой линии: порог N секунд, минута на устранение, карточка нарушения и оповещение.</p>
-      <span class="badge dev">Модуль на той же платформе, показ на защите 30.11</span>
+      <div class="num">Тип зоны</div>
+      <h2>Запрет остановки</h2>
+      <p>Жёлтая линия: машина стоит дольше порога — нарушение обнаружено, минута на устранение, затем карточка нарушения и оповещение.</p>
+      <span class="badge dev">В разработке, показ на защите</span>
     </div>
   </div>
+  <p class="flow">Общие для обоих типов: распознавание номеров, журнал, лента событий, аналитика, поиск по номеру, роли и Telegram.</p>
 
   <div class="buttons">
     <a class="btn primary" id="open-live" href="demo/" hidden>Открыть систему</a>
