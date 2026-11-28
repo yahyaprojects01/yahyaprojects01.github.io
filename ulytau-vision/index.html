@@ -5,11 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ulytau Vision — демо</title>
 <meta name="description" content="Платформа видеоаналитики на ИИ: Smart Parking и Yellow Line Guard. Ulytau AI Hackathon.">
-<script>
-  // Адрес живой системы. Пустая строка — демо-стенд ещё не запущен.
-  var LIVE_URL = "";
-  if (LIVE_URL) { location.replace(LIVE_URL); }
-</script>
+<script src="config.js"></script>
 <style>
   :root {
     --bg: #0f172a; --card: #111c33; --line: #23304d;
@@ -34,6 +30,8 @@
   }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); flex: none;
          animation: pulse 1.6s ease-in-out infinite; }
+  .live .dot { background: var(--green); animation: none; }
+  [hidden] { display: none !important; }
   @keyframes pulse { 50% { opacity: .35; } }
   .status b { display: block; }
   .status span { color: var(--muted); font-size: 14px; }
@@ -66,9 +64,9 @@
   <h1>Ulytau Vision</h1>
   <p class="lead">Платформа видеоаналитики на ИИ: камера сама находит машины, читает номера РК, следит за зонами на кадре и отправляет оповещения в Telegram. Только открытые модели, работает полностью локально.</p>
 
-  <div class="status">
+  <div class="status" id="status">
     <div class="dot"></div>
-    <div><b>Демо-стенд запускается</b><span>Пока можно посмотреть видео работы системы и исходный код.</span></div>
+    <div><b id="status-title">Демо-стенд запускается</b><span id="status-text">Пока можно посмотреть видео работы системы и исходный код.</span></div>
   </div>
 
   <div class="cases">
@@ -87,9 +85,19 @@
   </div>
 
   <div class="buttons">
-    <a class="btn primary" href="video/">▶ Видео работы системы</a>
-    <a class="btn" href="https://github.com/yahyaprojects01/Ulytau-Vision">Репозиторий GitHub</a>
+    <a class="btn primary" id="open-live" href="demo/" hidden>Открыть систему</a>
+    <a class="btn primary" id="btn-video" href="video/">▶ Видео работы системы</a>
+    <a class="btn" href="repo/">Репозиторий GitHub</a>
   </div>
+  <script>
+    if (window.ULYTAU && window.ULYTAU.live) {
+      document.getElementById("status").classList.add("live");
+      document.getElementById("status-title").textContent = "Демо-стенд работает";
+      document.getElementById("status-text").textContent = "Система доступна онлайн: вход по логину и паролю.";
+      document.getElementById("open-live").hidden = false;
+      document.getElementById("btn-video").classList.remove("primary");
+    }
+  </script>
 
   <figure>
     <img src="https://raw.githubusercontent.com/yahyaprojects01/Ulytau-Vision/main/docs/screenshots/monitoring.png" alt="Мониторинг: живое видео камеры с рамками машин и номерами">
