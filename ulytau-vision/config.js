@@ -3,7 +3,7 @@
 // video — видео работы системы.
 // repo  — репозиторий с кодом.
 window.ULYTAU = {
-  live: "",
+  live: "https://advisors-inspections-base-sets.trycloudflare.com",
   video: "https://youtu.be/M6pWIfEbyf0",
   repo: "https://github.com/yahyaprojects01/Hackathon---Smart-Parking"
 };
